@@ -12,11 +12,11 @@ config_version=5
 
 config/name="RaccattaMonitorGame"
 config/description="Gioco del RaccattaMonitor, raccatta i monitor e progredisci nell'azienda!"
-run/main_scene="uid://cj28u76rs8el6"
+run/main_scene="res://game.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
-boot_splash/image="uid://b0v7suekjt85j"
-config/icon="uid://ma1hl3hv4f06"
+boot_splash/show_image=false
+config/icon="res://icon.svg"
 
 [autoload]
 
@@ -30,7 +30,11 @@ gdscript/warnings/unused_variable=0
 
 window/size/sharp_corners=true
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep_height"
+window/stretch/aspect="keep"
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=false
 
 [input]
 
