@@ -133,6 +133,8 @@ func menu(g):
 	label(portal.best,479,489,29,Color.WHITE,124)
 	label("Move with A / D, arrows, mouse or touch",72,573,24)
 	label("Space to play or pause     •     M for sound",72,611,21,PALE)
+	box(990,610,154,32,INK,7)
+	label("v" + str(ProjectSettings.get_setting("application/config/version")),990,633,19,PALE,154)
 
 func field(g):
 	var run = g.run

@@ -1,0 +1,68 @@
+name: Build and publish RaccattaMonitor 1.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.1.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: raccattamonitor-release-1-1-0
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      XDG_DATA_HOME: ${{ runner.temp }}/godot-data
+      XDG_CONFIG_HOME: ${{ runner.temp }}/godot-config
+      XDG_CACHE_HOME: ${{ runner.temp }}/godot-cache
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact Godot engine and templates
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/rm-tools" "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+          curl --fail --location --retry 3 'https://downloads.godotengine.org/?version=4.5.1&flavor=stable&slug=linux.x86_64.zip' -o "$RUNNER_TEMP/rm-tools/godot.zip"
+          unzip -q "$RUNNER_TEMP/rm-tools/godot.zip" -d "$RUNNER_TEMP/rm-tools"
+          chmod +x "$RUNNER_TEMP/rm-tools/Godot_v4.5.1-stable_linux.x86_64"
+          echo "$RUNNER_TEMP/rm-tools" >> "$GITHUB_PATH"
+          python -m pip install remotezip==0.12.6 pefile==2024.8.26
+          python scripts/fetch-release-templates.py
+      - name: Build and test both targets
+        run: |
+          set -euxo pipefail
+          godot=Godot_v4.5.1-stable_linux.x86_64
+          "$godot" --version | grep '4.5.1.stable'
+          "$godot" --headless --editor --import --quit
+          "$godot" --headless --script tests/check.gd
+          "$godot" --headless --audio-driver Dummy --script tests/round.gd
+          node tests/portal.cjs
+          mkdir -p "$RUNNER_TEMP/rm-win" "$RUNNER_TEMP/rm-web" "$RUNNER_TEMP/rm-release"
+          "$godot" --headless --export-release "Windows Desktop" "$RUNNER_TEMP/rm-win/RaccattaMonitor.exe"
+          "$godot" --headless --export-release Web "$RUNNER_TEMP/rm-web/index.html"
+          cmp "$RUNNER_TEMP/rm-win/RaccattaMonitor.pck" "$RUNNER_TEMP/rm-web/index.pck"
+          python - <<'PY'
+          import os, pefile
+          p=pefile.PE(os.environ["RUNNER_TEMP"]+"/rm-win/RaccattaMonitor.exe")
+          assert p.FILE_HEADER.Machine == 0x8664
+          strings={k:v for a in p.FileInfo for x in a for t in getattr(x,"StringTable",[]) for k,v in t.entries.items()}
+          assert strings[b"FileVersion"] == b"1.1.0.0" and strings[b"ProductVersion"] == b"1.1.0.0", strings
+          PY
+          node pack-web.cjs "$RUNNER_TEMP/rm-web"
+          rm "$RUNNER_TEMP/rm-web/index.wasm"
+          (cd "$RUNNER_TEMP/rm-win" && zip -q "$RUNNER_TEMP/rm-release/RaccattaMonitor_win64.zip" RaccattaMonitor.exe RaccattaMonitor.pck)
+          (cd "$RUNNER_TEMP/rm-web" && zip -q "$RUNNER_TEMP/rm-release/RaccattaMonitor_html5.zip" *)
+          cd "$RUNNER_TEMP/rm-release"
+          unzip -t RaccattaMonitor_win64.zip
+          unzip -t RaccattaMonitor_html5.zip
+          sha256sum RaccattaMonitor_win64.zip RaccattaMonitor_html5.zip > SHA256SUMS.txt
+      - name: Publish new release without touching Stable
+        run: |
+          set -euxo pipefail
+          if gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v1.1.0 already exists; refusing to overwrite an existing release" >&2
+            exit 1
+          fi
+          gh release create v1.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RaccattaMonitor Game v1.1.0" --notes "Windows 64-bit and standalone HTML5 exports from the same source. English corporate ranks, consistent monitor artwork and badge gameplay. Version displayed in the game and Windows executable. The previous Stable release is preserved." "$RUNNER_TEMP/rm-release/RaccattaMonitor_win64.zip" "$RUNNER_TEMP/rm-release/RaccattaMonitor_html5.zip" "$RUNNER_TEMP/rm-release/SHA256SUMS.txt"

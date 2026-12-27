@@ -7,8 +7,10 @@ It's your first day at the office and monitors are raining from the windows. Cat
 ## Play and download
 
 - **Browser:** open the [web version](https://enricotomasi.github.io/RaccattaMonitor/). No installation required.
-- **Windows (64-bit):** [download the v1.0.0 ZIP](https://github.com/enricotomasi/RaccattaMonitorGame/releases/download/Stable/RaccattaMonitor_win64.zip), extract it, and run the game.
-- **Release files:** the [v1.0.0 release](https://github.com/enricotomasi/RaccattaMonitorGame/releases/tag/Stable) also includes an HTML5 export and source archives.
+- **Windows (64-bit):** [download the v1.1.0 ZIP](https://github.com/enricotomasi/RaccattaMonitorGame/releases/download/v1.1.0/RaccattaMonitor_win64.zip), extract it, and run the game.
+- **Release files:** the [v1.1.0 release](https://github.com/enricotomasi/RaccattaMonitorGame/releases/tag/v1.1.0) includes the matching HTML5 export, checksums and source archives. The previous [Stable v1.0.0 release](https://github.com/enricotomasi/RaccattaMonitorGame/releases/tag/Stable) remains available.
+
+The current version is shown in the game's start menu. Windows and HTML5 use the same game data and Godot 4.5.1.
 
 ## How to play
 
