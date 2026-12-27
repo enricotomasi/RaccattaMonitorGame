@@ -13,16 +13,18 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      XDG_DATA_HOME: ${{ runner.temp }}/godot-data
-      XDG_CONFIG_HOME: ${{ runner.temp }}/godot-config
-      XDG_CACHE_HOME: ${{ runner.temp }}/godot-cache
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install exact Godot engine and templates
         run: |
           set -euxo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/godot-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/godot-config"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/godot-cache"
+          printf '%s\n' "XDG_DATA_HOME=$XDG_DATA_HOME" "XDG_CONFIG_HOME=$XDG_CONFIG_HOME" "XDG_CACHE_HOME=$XDG_CACHE_HOME" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/rm-tools" "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
           curl --fail --location --retry 3 'https://downloads.godotengine.org/?version=4.5.1&flavor=stable&slug=linux.x86_64.zip' -o "$RUNNER_TEMP/rm-tools/godot.zip"
           unzip -q "$RUNNER_TEMP/rm-tools/godot.zip" -d "$RUNNER_TEMP/rm-tools"
@@ -59,6 +61,8 @@ jobs:
           unzip -t RaccattaMonitor_html5.zip
           sha256sum RaccattaMonitor_win64.zip RaccattaMonitor_html5.zip > SHA256SUMS.txt
       - name: Publish new release without touching Stable
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euxo pipefail
           if gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
