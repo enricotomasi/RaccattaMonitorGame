@@ -1,19 +1,19 @@
 # RaccattaMonitor Game
 
-It's your first day at the office and monitors are raining from the windows. Catch them with your umbrella and climb the corporate ladder from intern to CEO.
+È il tuo primo giorno in ufficio e dalle finestre piovono monitor. Raccattali con l'ombrello e scala la gerarchia aziendale, da Apprendista fino a CEO.
 
-**[Play RaccattaMonitor in your browser](https://enricotomasi.github.io/RaccattaMonitor/)** · [RaccattaMonitor on itch.io](https://reverseproxy.itch.io/raccattamonitor)
+**[Gioca nel browser](https://raccattamonitor.enricotomasi.it/)**
 
-## Play and download
+## Gioca e scarica
 
-- **Browser:** open the [web version](https://enricotomasi.github.io/RaccattaMonitor/). No installation required.
-- **Windows (64-bit):** [download the v1.1.0 ZIP](https://github.com/enricotomasi/RaccattaMonitorGame/releases/download/v1.1.0/RaccattaMonitor_win64.zip), extract it, and run the game.
-- **Release files:** the [v1.1.0 release](https://github.com/enricotomasi/RaccattaMonitorGame/releases/tag/v1.1.0) includes the matching HTML5 export, checksums and source archives. The previous [Stable v1.0.0 release](https://github.com/enricotomasi/RaccattaMonitorGame/releases/tag/Stable) remains available.
+- **Browser:** [RaccattaMonitor sul dominio personale](https://raccattamonitor.enricotomasi.it/). Nessuna installazione.
+- **Windows (64 bit):** [scarica la versione 1.2.0](https://github.com/enricotomasi/RaccattaMonitorGame/releases/download/v1.2.0/RaccattaMonitor_win64.zip), estrai il file ZIP e avvia il gioco.
+- **[Release v1.2.0](https://github.com/enricotomasi/RaccattaMonitorGame/releases/tag/v1.2.0):** esportazioni Windows e HTML5 corrispondenti e checksum. Le versioni precedenti rimangono archiviate.
 
-The current version is shown in the game's start menu. Windows and HTML5 use the same game data and Godot 4.5.1.
+## Come si gioca
 
-## How to play
+Muoviti con A/D, frecce, mouse o touch. Raccatta i monitor con l'ombrello. Schiva i DV blu e prendi i verdi per recuperare badge. Da Micromanager la difficoltà aumenta e puoi avere fino a sei badge.
 
-Move left and right with the arrow keys or **A** and **D**. Catch the falling monitors, build your score, and see how far up the corporate ladder you can get.
+Gradi: Apprendista, Garzone, dal 7° al 1° livello, Micromanager, Finto portaborse del finto CEO, Finto CEO, Manager, COO, CTO e CEO.
 
-Built with [Godot](https://godotengine.org/).
+Realizzato con [Godot](https://godotengine.org/).

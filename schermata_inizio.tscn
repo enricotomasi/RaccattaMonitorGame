@@ -37,7 +37,7 @@ offset_right = 878.0
 offset_bottom = 624.0
 theme_override_colors/font_color = Color(0, 0.023529412, 0.023529412, 1)
 theme_override_font_sizes/font_size = 28
-text = "Click or touch everywhere to start"
+text = "Clicca o tocca per iniziare"
 uppercase = true
 script = SubResource("GDScript_ms4qj")
 
@@ -49,16 +49,16 @@ offset_right = 925.0
 offset_bottom = 496.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "--- HOW TO PLAY ---
+text = "--- COME SI GIOCA ---
 
-[ A / D ] or [ arrows ]  [TOUCH]  :  Move Left / Right
+[ A / D ] o [ frecce ]  [TOUCH]  :  Muoviti a sinistra / destra
 
-- OBJECTIVE:
-Catch falling monitors with your umbrella to get promoted!
-Climb from \"7 livello\" to top executive!
+- OBIETTIVO:
+Raccatta i monitor con l’ombrello e ottieni promozioni!
+Da Apprendista fino a CEO!
 
--  WARNING:
-Don't let them smash on the ground. Too many misses = FIRED!"
+-  ATTENZIONE:
+Non farli cadere a terra. Troppi errori = LICENZIATO!"
 horizontal_alignment = 1
 
 [node name="RaccattaMonitor" type="Label" parent="."]

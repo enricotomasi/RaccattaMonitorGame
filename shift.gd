@@ -1,11 +1,11 @@
 extends RefCounted
 
-const RANKS := ["INTERN", "ASSISTANT", "SPECIALIST", "TEAM LEAD", "MICROMANAGER", "MANAGER", "DIRECTOR", "VP", "CTO", "CEO"]
-const GOALS := [0, 60, 180, 400, 650, 1550, 2150, 2900, 3800, 5000]
-const MICRO := 4
-const GAPS := [1.65, 1.48, 1.32, 1.16, 0.85, 0.78, 0.72, 0.66, 0.61, 0.56]
-const FALL := [166, 185, 210, 240, 325, 360, 390, 425, 460, 495]
-const DISTANCE := [210, 280, 350, 425, 530, 520, 480, 440, 400, 370]
+const RANKS := ["APPRENDISTA", "GARZONE", "7° LIVELLO", "6° LIVELLO", "5° LIVELLO", "4° LIVELLO", "3° LIVELLO", "2° LIVELLO", "1° LIVELLO", "MICROMANAGER", "FINTO PORTABORSE DEL FINTO CEO", "FINTO CEO", "MANAGER", "COO", "CTO", "CEO"]
+const GOALS := [0, 20, 45, 80, 130, 195, 275, 380, 510, 650, 950, 1250, 1550, 2150, 3800, 5000]
+const MICRO := 9
+const GAPS := [1.65, 1.62, 1.56, 1.50, 1.44, 1.38, 1.31, 1.24, 1.16, 0.85, 0.81, 0.78, 0.75, 0.69, 0.61, 0.56]
+const FALL := [166, 172, 180, 190, 200, 210, 220, 230, 240, 325, 340, 355, 370, 410, 460, 495]
+const DISTANCE := [210, 225, 250, 275, 300, 330, 365, 395, 425, 530, 525, 515, 495, 450, 400, 370]
 const SPEED := 840.0
 const RIM := 502.0
 const LIMIT := 100.0
@@ -103,7 +103,7 @@ func _spawn() -> void:
 			previous = 550.0
 	spawned += 1
 	last_dv = kind == "dv"
-	var radius := LIMIT + maxf(0, MICRO - rank) * 4
+	var radius := LIMIT + clampf(MICRO - rank, 0, 4) * 4
 	drops.append({"x": previous, "y": 34.0, "speed": fall_speed, "radius": 88.0 if last_dv else radius, "kind": kind})
 	last_gap = GAPS[rank] + (0.18 if last_dv else 0.0)
 	countdown += last_gap

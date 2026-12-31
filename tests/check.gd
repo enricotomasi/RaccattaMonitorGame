@@ -17,17 +17,19 @@ func badges():
 	resolve(r,"green",true)
 	assert(r.lives == 5)
 	resolve(r,"dv",false)
-	assert(r.lives == 5 and r.streak == 2 and r.score == 20)
+	assert(r.lives == 5 and r.streak == 2 and r.score == 20 and r.rank == 1)
 	resolve(r,"dv",true)
 	assert(r.lives == 4 and r.streak == 0 and r.score == 20)
-	r.score = 50
+	r.score = Shift.GOALS[2] - 10
 	resolve(r,"normal",true)
-	assert(r.lives == 5 and r.rank == 1)
+	assert(r.lives == 5 and r.rank == 2)
+	r.rank = 5
+	r.score = Shift.GOALS[5]
 	r.lives = 3
 	r.streak = 14
 	resolve(r,"normal",true)
 	assert(r.lives == 4 and r.streak == 15)
-	r.rank = 3
+	r.rank = Shift.MICRO - 1
 	r.lives = 5
 	r.score = 640
 	resolve(r,"normal",true)
@@ -40,6 +42,10 @@ func badges():
 	print("Badge and DV tests passed")
 
 func _initialize():
+	assert(Shift.RANKS.size() == 16)
+	assert(Shift.RANKS.size() == Shift.GOALS.size() and Shift.RANKS.size() == Shift.GAPS.size() and Shift.RANKS.size() == Shift.FALL.size() and Shift.RANKS.size() == Shift.DISTANCE.size())
+	assert(Shift.RANKS[0] == "APPRENDISTA" and Shift.RANKS[1] == "GARZONE" and Shift.RANKS[8] == "1° LIVELLO")
+	assert(Shift.RANKS[-3] == "COO" and Shift.RANKS[-2] == "CTO" and Shift.RANKS[-1] == "CEO")
 	badges()
 	for fps in [30, 60, 120]:
 		seed(42)
@@ -73,7 +79,7 @@ func _initialize():
 				previous = d.x
 				last_arrival = arrival
 		assert(ranks == range(Shift.RANKS.size()))
-		assert(Shift.RANKS[Shift.MICRO] == "MICROMANAGER" and Shift.RANKS[Shift.MICRO+1] == "MANAGER")
+		assert(Shift.RANKS[Shift.MICRO] == "MICROMANAGER" and Shift.RANKS[Shift.MICRO+1] == "FINTO PORTABORSE DEL FINTO CEO" and Shift.RANKS[Shift.MICRO+2] == "FINTO CEO" and Shift.RANKS[Shift.MICRO+3] == "MANAGER")
 		print(fps, " fps: ", run.score, " points, ", run.caught, " catches")
 		assert(run.lives == 6 and run.rank == Shift.RANKS.size() - 1)
 		var fresh := Shift.new()

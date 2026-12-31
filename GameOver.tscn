@@ -38,7 +38,7 @@ offset_right = 945.0
 offset_bottom = 625.0
 theme_override_colors/font_color = Color(0, 0.023529412, 0.023529412, 1)
 theme_override_font_sizes/font_size = 28
-text = "Click or touch everywhere to start again"
+text = "Clicca o tocca per ricominciare"
 uppercase = true
 script = SubResource("GDScript_ms4qj")
 
@@ -50,16 +50,16 @@ offset_right = 925.0
 offset_bottom = 496.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "--- HOW TO PLAY ---
+text = "--- COME SI GIOCA ---
 
-[ A / D ] or [ arrows ]  [TOUCH]  :  Move Left / Right
+[ A / D ] o [ frecce ]  [TOUCH]  :  Muoviti a sinistra / destra
 
-- OBJECTIVE:
-Catch falling monitors with your umbrella to get promoted!
-Climb from \"7 livello\" to top executive!
+- OBIETTIVO:
+Raccatta i monitor con l’ombrello e ottieni promozioni!
+Da Apprendista fino a CEO!
 
--  WARNING:
-Don't let them smash on the ground. Too many misses = FIRED!"
+-  ATTENZIONE:
+Non farli cadere a terra. Troppi errori = LICENZIATO!"
 horizontal_alignment = 1
 
 [node name="RaccattaMonitor" type="Label" parent="."]
@@ -71,7 +71,7 @@ offset_bottom = 107.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_pum7n")
 theme_override_font_sizes/font_size = 55
-text = "raccattamonitor GAME OVER"
+text = "RACCATTA MONITOR - SEI LICENZIATO"
 
 [node name="score" type="Label" parent="."]
 layout_mode = 0
@@ -81,5 +81,5 @@ offset_right = 860.0
 offset_bottom = 175.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 62
-text = "SCORE: 123"
+text = "PUNTI: 123"
 script = ExtResource("4_xl4ts")
